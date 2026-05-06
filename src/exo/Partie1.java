@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.function.Predicate;
 
 public class Partie1 {
-    Predicate<Trip> over10Km = t -> t.distanceKm() > 10;
-    Predicate<Trip> over20e = t -> t.price() > 20;
-    Predicate<Trip> under3s = t -> t.rating() < 3;
-    Predicate<Trip> inTheLast48Hours = t -> LocalDateTime.now().minusDays(2).isAfter(t.startTime());
+    private Predicate<Trip> over10Km = t -> t.distanceKm() > 10;
+    private Predicate<Trip> over20e = t -> t.price() > 20;
+    private Predicate<Trip> under3s = t -> t.rating() < 3;
+    private Predicate<Trip> inTheLast48Hours = t -> LocalDateTime.now().minusDays(2).isAfter(t.startTime());
 
     public List<Trip> longAndExpensiveTrips(List<Trip> trips) {
         // distance > 10km et prix > 20€
