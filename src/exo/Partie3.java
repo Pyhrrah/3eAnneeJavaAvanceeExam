@@ -7,16 +7,16 @@ import java.util.List;
 import java.util.Optional;
 
 public class Partie3 {
-    private Comparator<Trip> tripMostExpensive = (t1,t2) -> ((Double)t2.price()).compareTo(t1.price());
-    private Comparator<Trip> tripBestRated = (t1,t2) -> ((Double)t2.rating()).compareTo(t1.rating());
+    private static Comparator<Trip> byPrice = (t1,t2) -> ((Double)t2.price()).compareTo(t1.price());
+    private static Comparator<Trip> byRating = (t1,t2) -> ((Double)t2.rating()).compareTo(t1.rating());
 
-    public List<Trip> top10ExpensiveTrips(List<Trip> trips) {
+    public static List<Trip> top10ExpensiveTrips(List<Trip> trips) {
         // coder ici
-        return trips.stream().sorted(tripMostExpensive).toList().subList(0, 10);
+        return trips.stream().sorted(byPrice).toList().subList(0, 10);
     }
 
-    public Optional<Trip> bestTrip(List<Trip> trips) {
+    public static Optional<Trip> bestTrip(List<Trip> trips) {
         // coder ici
-        return trips.stream().sorted(tripBestRated).findFirst();
+        return trips.stream().sorted(byRating).findFirst();
     }
 }
